@@ -138,6 +138,8 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 
 .lede{margin-top:1.1rem;font-size:1.06rem}
 .cta-row{margin-top:1.8rem}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.site-header p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Responsive */
