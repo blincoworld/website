@@ -49,3 +49,12 @@ li{border-top:1px solid #91aca6;padding:.7rem}
 #capacity [role=status]{font-weight:bold}
 #segments h3{margin-bottom:.15rem}
 #segments p{margin-top:0}
+.deck{font:1.3rem/1.4 "Noto Serif Display",serif;color:var(--ink);margin:1.4rem 0}
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:5vw;border-top:1px solid var(--ink);margin-top:2rem;padding-top:2rem}
+.signup h2,#introduction h2{margin-top:1em}
+#guide{padding:1rem 1.5rem;background:#eaece1}
+#guide label:has(input[type=checkbox]){font-size:.9rem}
+#guide button{width:100%}
+#introduction{border-top:1px solid var(--ink);margin-top:2rem}
+[data-availability]{color:var(--ink);font-weight:bold}
+@media(max-width:750px){.signup{display:block}#guide{padding:1rem}.feature figure{margin:1rem auto}}
