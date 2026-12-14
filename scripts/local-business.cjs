@@ -18,13 +18,13 @@ for(const width of [375,1440]){
  for(const name of ['priorities','investment','acknowledged'])await p.locator('[name='+name+']').first().check();
  p.on('dialog',dialog=>dialog.accept());
  await p.click('button');await p.waitForURL('**/consultation/book');
- await p.locator('#choices button').first().click();
+ await p.locator('#choices .slot').first().click();await p.getByRole('button',{name:'Confirm my consultation'}).click();
  await p.waitForURL('**/consultation/confirmed');
  const invite=p.waitForEvent('download');await p.click('#appointment button');
  const ics=require('node:fs').readFileSync(await (await invite).path(),'utf8');
  assert(ics.includes('BEGIN:VEVENT')&&ics.includes('SEQUENCE:1')&&ics.includes('DTSTART:'));
  await p.getByText('Reschedule',{exact:true}).click();
- await p.locator('#choices button').first().click();
+ await p.locator('#choices .slot').first().click();await p.getByRole('button',{name:'Confirm my new time'}).click();
  await p.waitForSelector('#choices[hidden]',{state:'attached'});
  assert(await fits());console.log(width,'booking and invitation ok');
  await p.goto(base+'/admin/consultations');
