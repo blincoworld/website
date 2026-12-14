@@ -97,14 +97,24 @@ To stop any channel: set its flag to `false` and redeploy. To stop MailerLite im
 
 Never drop the new tables. Never replay held emails automatically. Never change the aesthetics automations or groups.
 
-## MailerLite
+## MailerLite (verified and corrected 14 December 2026)
 
-Pending: these results are to be filled in from the editor after you sign in.
+Nothing was activated, no subscriber was created and no email was sent.
 
-- LB Subscribers (trigger) group ID:
-- LB Booked group ID:
-- LB Client group ID:
-- Delay semantics observed:
-- Correction made:
-- Read-back of all delay steps:
-- Exit settings (booked / client exclusion, "exit when joining an excluded group"):
+- **Group IDs** (recorded in clinics `wrangler.jsonc`):
+  - Marketing Subscribers `206815153356801583`
+  - Booked `206815154114921653`
+  - Client `206815154298422748`
+  - Applied `206815153537156802`
+- **Delay semantics, as stated in MailerLite's editor:** "wait until a time of day" releases a contact that same day if they arrive before the time, otherwise the following day. Minutes are limited to :00/:15/:30/:45, so a 00:05 step is not possible.
+- **Correction:** a "wait until 00:00 Europe/London" step was inserted between Day 1 and the existing 08:30 wait. Day 2 now always lands at 08:30 on the next calendar day. Days 3–14 keep one 08:30 wait each. All waits use the named zone Europe/London (id 342), so they follow daylight saving.
+- **Read-back:**
+  - the automation is still inactive, complete, with no warnings
+  - 59 steps, 14 emails
+  - 15 delays: one at 00:00 and fourteen at 08:30, all in zone 342
+- **Exits:**
+  - the trigger excludes Booked and Client, and "exit when no longer matches" is on
+  - repeat entry is off
+  - each email is guarded by "still in Marketing Subscribers" and "not in Booked or Client"
+  - the Worker's booking and client jobs set those groups and cancel the active run
+- **Residual risk:** none at the configuration level. Confirm the actual send times in the automation report during the first week after activation.
