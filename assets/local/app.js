@@ -102,6 +102,20 @@ if(form){
           const when=new Date(event.slot).toLocaleString('en-GB',{timeZone:'Europe/London'});
           item.append(element('p',when+' · '+event.action+(event.outcome?' · '+event.outcome:'')));
         }
+        const deliveries=JSON.parse(row.deliveries||'[]');
+        if(deliveries.length)item.append(element('h3','Guide and MailerLite deliveries'));
+        for(const job of deliveries){
+          item.append(element('p',job.kind+' · '+job.state+(job.error?' · '+job.error:'')+(job.attempts>1?' · '+job.attempts+' attempts':'')));
+          if(job.state!=='review')continue;
+          for(const action of ['retry','dismiss']){
+            const button=element('button',action==='retry'?'Retry '+job.kind:'Dismiss '+job.kind);
+            button.onclick=async()=>{
+              if(!confirm(action==='retry'?'Retry this delivery? Check first that the email did not already arrive.':'Dismiss this delivery without sending?'))return;
+              try{await api('outbox',{id:job.id,action});await load()}catch(error){message(error.message)}
+            };
+            item.append(button);
+          }
+        }
         for(const note of JSON.parse(row.notes)) item.append(element('p',note));
         const note=element('textarea',''),save=element('button','Save note');
         note.setAttribute('aria-label','New prospect note');note.maxLength=3000;

@@ -14,12 +14,12 @@ export async function local(request,env,url,ctx) {
     headers.set('Cache-Control','private, no-store');
     return new Response(pdf.body,{headers});
   }
-  if(!['/availability','/options','/booking','/apply','/guide','/client','/capacity','/calendar','/records','/note'].includes(path)) return fail(404);
+  if(!['/availability','/options','/booking','/apply','/guide','/client','/capacity','/calendar','/records','/note','/outbox'].includes(path)) return fail(404);
   if((path==='/options'||path==='/availability')?request.method!=='GET':request.method!=='POST'||request.headers.get('Origin')!==url.origin||
     request.headers.get('Content-Type')!=='application/json') return fail(403);
   try {
     const headers=new Headers({'X-Visitor-IP':request.headers.get('CF-Connecting-IP')||'unknown'});
-    if(['/client','/capacity','/calendar','/records','/note'].includes(path)) headers.set('Authorization',request.headers.get('Authorization')||'');
+    if(['/client','/capacity','/calendar','/records','/note','/outbox'].includes(path)) headers.set('Authorization',request.headers.get('Authorization')||'');
     return await env.LOCAL_BUSINESS.fetch(new Request('https://local.internal'+path,{
       method:request.method,headers,body:request.body,signal:AbortSignal.timeout(10000)
     }));
