@@ -1,3 +1,4 @@
+import {local} from "./local.js";
 // piersblinco.com's only server code (D-209 in the Back Office's DECISIONS.md). Everything else is static files.
 //
 // It runs for /api/* and /assessment only (wrangler.jsonc: assets.run_worker_first), so the pages, styles, images and
@@ -94,6 +95,7 @@ async function assessment(request, env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/local/")) return local(request,env,url);
     if (url.pathname === ASSESSMENT_PAGE || url.pathname === ASSESSMENT_SUBMIT) return assessment(request, env, url);
     const target = ROUTES[url.pathname];
     // Any other /api/* path (and anything else that reaches here): whatever the static assets say, i.e. 404.

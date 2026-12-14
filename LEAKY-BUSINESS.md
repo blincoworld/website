@@ -1,0 +1,25 @@
+# The Leaky Business — discovery and development checkpoint, 14 December 2026
+
+**Hold production.** Both worktrees use feature/leaky-business. The website starts at 04f5dd8 and clinics at a8e7d99, matching GitHub main at discovery. No production writes. The website GitHub Actions main workflow deploys the static allowlist and Worker. Its workers.dev address is live. Clinics uses a separate Worker release and D1 migrations. Deployment history showed website cd69b799-23bd-49a7-952c-083dcc485db6 and clinics d1a21621-ffc1-43f6-9adb-da62322391de. Recheck before release.
+
+## Baseline and design
+
+Read-only GETs returned 200 for the homepage, privacy, assessment and clinics root, calculator, consultation and admin shell. All six proposed root-domain paths returned 404. No payment or real form was exercised. Root visit and enquiry handlers use BACK_OFFICE. Outreach owns the assessment. Its live consultation SMTP entrypoint has a restricted subject list and the local consultation-mail branch differs from main. Verify the deployed version before changing mail. Existing clinics secrets include the admin key, rate limit key, MailerLite API key and Stripe webhook secret. Presence alone does not verify access to individual operations.
+
+The private LocalBusiness entrypoint uses separate D1 tables. No new clinic lead rows or existing automation triggers. Apply migration 0005 locally only until approved. Admin data requires the existing bearer credential. Public HTML contains no customer data. The page shows latest responses only. Contact consent counts are local records, not confirmed MailerLite subscriptions. The download timestamp is not yet instrumented. The outbox has no live consumer. No monetary operations exist.
+
+## Remaining release work in order
+
+1. Reconcile the PDF-based excerpts and checkbox with the approved page files and privacy notice. Replace no email bodies without the originals. Verify PDF annotation, provenance after modification, accessibility and live CTA after publication.
+2. Confirm calendar provider and access to free/busy and event writes. Reuse clinics London Tuesday–Thursday 10:00–14:30, 30 minutes, 15-minute buffer, 24-hour notice, seven-day horizon and manual blocks. Add shared atomic slot exclusion for both funnels, short-lived qualified booking grants, idempotent event creation, invitations, cancellation, rescheduling, confirmation and provider reconciliation. Do not route applicants through the unrestricted clinics form.
+3. Verify existing mail provider transfer review. Add immediate owner notifications to piers@piersblinco.com for booking, cancellation and changes, with responses for bookings. Add separate approved operational reminders, retries and uncertain-send review. Deliver the guide independently of consent. Configure the eight LB groups and separate approved workflow with test recipients, daily London scheduling, suppression and booking/client/unsubscribe exits. No nurture activation.
+4. Reconcile the clinics two-place onboarding configuration with the five-client limit. Keep evergreen wording until an authoritative ledger is confirmed. Add protected month adjustments, confirmed implementation deposits, next available month, outcomes, booking history, status filters, conversion counts and actual download tracking. A consultation never consumes implementation capacity. The optional £100 reservation remains disabled. Future activation requires separate verified Stripe events, terms, failed payment release, cancellation, refund, rescheduling and optional credit accounting.
+5. Test with synthetic records, calendar conflicts, replay, failure recovery, month rollover, accessibility and both existing funnels. Recheck admin security, retention and analytics redaction. Obtain live approval before merge, push or deployment. Stage backend first, then the website, smoke test, then separately approve marketing activation. Roll back by disabling new sends, reverting website before backend, retaining additive tables and reconciling queued work and calendar events. Never replay ambiguous sends automatically.
+
+## Evidence
+
+Website build, check and browser suite passed. Clinics npm test passed 51 tests. Wrangler dry run bundled the backend. Local browser smoke used playwright-core with Chrome at 375 and 1440, synthetic D1 and LB_TEST_KEY matching a local-only admin key on localhost port 8797. Both consent paths, PDF download, prefill, qualified submission, denied admin key, search and notes passed. Repeated runs hit the intended 429 limit. A cold local Wrangler start also returned 403 before reload. Verify origins on a production-compatible preview. The pinned website runtime required a temporary local clinics compatibility date of 2026-11-10 instead of 2026-11-26. Production configuration dates are unchanged.
+
+## Future briefing
+
+With separate approval, combine questionnaire answers with public website, profile, booking and enquiry observations. Identify follow-up and retention opportunities, cite the evidence and flag hypotheses for Piers to verify. No autonomous research or prospect contact in v1.

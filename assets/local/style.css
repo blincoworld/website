@@ -1,0 +1,30 @@
+:root{background:#faf7ef;color:#263230;font:18px/1.55 Lato,Arial,sans-serif;--ink:#075953;accent-color:var(--ink)}
+main{max-width:42rem;margin:auto;padding:4vw 4vw 12vh;overflow-wrap:anywhere}
+header{border-bottom:3px solid var(--ink);font-size:.76rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;padding-bottom:1rem}
+h1,legend{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,7vw,4.1rem);margin:.7em 0 .35em}
+legend{font-size:1.65rem;color:var(--ink)}
+fieldset{margin:2.5rem 0 .5rem;padding:0;border:0;min-width:0}
+label,details{display:block;margin:1rem 0}
+input,textarea,select,button{font:inherit;box-sizing:border-box;border:1px solid #748a82;border-radius:3px;padding:.65rem;color:inherit}
+input:not([type=checkbox],[type=radio]),textarea,select{display:block;width:100%;margin-top:.3rem;background:#fffdf8}
+textarea{min-height:6rem}
+input:is([type=checkbox],[type=radio]){width:1.1rem;height:1.1rem;flex:none;margin:.25rem .7rem 0 0}
+label:has(input:is([type=checkbox],[type=radio])){display:flex}
+button{background:var(--ink);color:white;padding:.8rem 1.4rem;border:0;cursor:pointer}
+button:disabled{opacity:.55}
+details{padding:1rem;background:#eaece1}
+summary,a,header{color:var(--ink);cursor:pointer}
+dt{font-weight:bold}dd{margin:0 0 .75rem;white-space:pre-wrap}
+@font-face{font-family:Lato;src:url(lato.woff2);font-display:swap}
+@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display.woff2);font-display:swap}
+.feature{max-width:65rem}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}
+.hero h1{font-size:clamp(2rem,4.2vw,3.6rem)}
+figure{margin:2rem auto;width:85%;position:relative;transform:perspective(1300px) rotateY(-14deg) rotateZ(4deg);box-shadow:2px 3px #c7c4b9,5px 6px #fff,7px 8px #b9b6ae,9px 10px #fafafa,11px 12px #928c7c,18px 32px 45px #30241040}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17251540,transparent 2%,#10190518 3%,transparent 5%)}
+figure img{width:100%;display:block}
+h2{font:400 2rem/1.2 "Noto Serif Display",serif;color:var(--ink);margin-top:2em}
+.cta{display:inline-block;background:var(--ink);color:white;padding:.8rem 1rem;text-decoration:none}
+li{border-top:1px solid #91aca6;padding:.7rem}
+@media(max-width:750px){.hero{display:flex;flex-direction:column;gap:0}figure{width:65%}}

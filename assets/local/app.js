@@ -1,0 +1,88 @@
+const $=selector=>document.querySelector(selector);
+const status=$('[role=status]');
+function message(text){status.textContent=text;if(text) status.focus()}
+let key='';
+async function api(path,data){
+  const headers={'Content-Type':'application/json'};
+  if(key) headers.Authorization='Bearer '+key;
+  const response=await fetch('/api/local/'+path,data?{method:'POST',body:JSON.stringify(data),headers}:{});
+  if(!response.ok) throw Error(response.status===401?'Check your administrator key.':response.status===422?
+    'Please check your answers, including the phone number.':'Unable to process your request. Please try again.');
+  return response.json();
+}
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+const form=$('#application');
+if(form){
+  try{
+    const contact=JSON.parse(sessionStorage.getItem("lb-contact"));
+    sessionStorage.removeItem("lb-contact");
+    if(contact?.expires>Date.now()){form.elements.name.value=contact.name;form.elements.email.value=contact.email}
+  }catch{}
+  const submit=$('button');
+  try{
+    const options=await api('options');
+    for(const band of options.turnover) form.elements.turnover.add(new Option(band,band));
+    function choice(name,value,text,type){
+      const label=element('label','');
+      const field=Object.assign(document.createElement('input'),{name,value,type,required:type==='radio'});
+      label.append(field,text);
+      $('#'+name).append(label);
+    }
+    options.priorities.forEach(value=>choice('priorities',value,value,'checkbox'));
+    for(const [value,text] of Object.entries(options.investment)) choice('investment',value,text,'radio');
+    message('');
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      const fields=new FormData(form);
+      const priorities=fields.getAll('priorities');
+      if(!priorities.length){message('Select at least one priority.');$('input[name=priorities]').focus();return}
+      submit.disabled=true;
+      try{
+        const touch=Object.fromEntries(new URLSearchParams(location.search));
+        touch.referrer=document.referrer;
+        const result=await api('apply',{...Object.fromEntries(fields),acknowledged:fields.has('acknowledged'),priorities,touch});
+        form.hidden=true;
+        message(result.qualification==='qualified'?'Thank you. Your application qualifies for a consultation.':
+          'Thank you for sharing your plans. A consultation may be more useful when you’re ready to invest in improvements.');
+      }catch(error){message(error.message);submit.disabled=false}
+    };
+    submit.disabled=false;
+  }catch(error){message(error.message)}
+}else{
+  let offset=0;
+  const login=$('#login'), section=$('section'), records=$('#records');
+  async function load(){
+    try{
+      const data=await api('records',{...Object.fromEntries(new FormData($('#search'))),offset});
+      login.hidden=true;section.hidden=false;
+      $('#summary').textContent=Object.entries(data.summary).map(([label,n])=>n+' '+label).join(' · ');
+      records.replaceChildren();
+      for(const row of data.records.slice(0,50)){
+        const item=element('details','');
+        item.append(element('summary',row.email+' · '+(row.qualification||'Guide request')));
+        const list=element('dl','');
+        for(const [label,value] of Object.entries(JSON.parse(row.answers||'{}')))
+          list.append(element('dt',label),element('dd',String(value)));
+        item.append(list);
+        for(const note of JSON.parse(row.notes)) item.append(element('p',note));
+        const note=element('textarea',''),save=element('button','Save note');
+        note.setAttribute('aria-label','New prospect note');note.maxLength=3000;
+        save.onclick=async()=>{
+          if(!note.value.trim())return;
+          save.disabled=true;
+          try{await api('note',{id:row.id,note:note.value});note.before(element('p',note.value));note.value=''}
+          catch(error){message(error.message)}finally{save.disabled=false}
+        };
+        item.append(note,save);records.append(item);
+      }
+      $('#previous').disabled=!offset;$('#next').disabled=data.records.length<=50;
+      message(data.records.length?'':'No matching records.');
+    }catch(error){message(error.message)}
+  }
+  login.onsubmit=e=>{e.preventDefault();key=$('#login input').value;login.reset();load()};
+  $('#logout').onclick=()=>{key='';records.replaceChildren();location.reload()};
+  $('#search').onsubmit=e=>{e.preventDefault();offset=0;load()};
+  $('#previous').onclick=()=>{offset-=50;load()};
+  $('#next').onclick=()=>{offset+=50;load()};
+  window.addEventListener('pagehide',()=>{records.replaceChildren();section.hidden=true;key='';login.hidden=false});
+}
