@@ -8,7 +8,7 @@ Hi {{first_name}},
 
 Your 30-minute consultation is booked for {{date}} at {{time}} ({{timezone}}). We’ll look at your biggest frustration, what you want to achieve and where it makes sense to start. You don’t need to prepare a technical brief.
 
-[Join the consultation]({{meeting_url}}) · [Reschedule]({{reschedule_url}}) · [Cancel]({{cancel_url}})
+I’ll call {{phone}}. [Manage your consultation or download a calendar invitation]({{manage_url}}).
 
 Piers Blinco
 
@@ -18,7 +18,7 @@ Hi {{first_name}},
 
 We’re meeting tomorrow, {{date}}, at {{time}} ({{timezone}}) for 30 minutes. If you have a recent example of the problem you’d like to solve, bring it along.
 
-[Join the consultation]({{meeting_url}}) · [Reschedule]({{reschedule_url}}) · [Cancel]({{cancel_url}})
+I’ll call {{phone}}. [Manage your consultation or download a calendar invitation]({{manage_url}}).
 
 Piers Blinco
 
@@ -28,7 +28,7 @@ Hi {{first_name}},
 
 Our 30-minute consultation starts in an hour, at {{time}} ({{timezone}}) on {{date}}.
 
-[Join the consultation]({{meeting_url}}) · [Reschedule]({{reschedule_url}}) · [Cancel]({{cancel_url}})
+I’ll call {{phone}}. [Manage your consultation or download a calendar invitation]({{manage_url}}).
 
 Piers Blinco
 

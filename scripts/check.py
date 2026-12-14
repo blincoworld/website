@@ -88,7 +88,7 @@ assert re.findall(r"fetch\(['\"]([^'\"]+)", script) == ['/brands.json', '/api/v'
 assert set(re.findall(r'https://[a-z0-9.-]+', script)) == {'https://challenges.cloudflare.com'}
 assert not re.search(r'agency-partners|sessionStorage|document\.cookie|#menu-toggle|#site-nav|innerHTML', script)
 assert (root / 'assets/fonts/OFL.txt').is_file()
-assert {f for f in files if f.endswith('.html')} == {'index.html', 'privacy.html', 'admin/consultations.html', 'consultation.html', 'leaky-business.html', 'leaky-business/thank-you.html'}
+assert {f for f in files if f.endswith('.html')} == {'index.html', 'privacy.html', 'admin/consultations.html', 'consultation.html', 'consultation/book.html', 'consultation/confirmed.html', 'leaky-business.html', 'leaky-business/thank-you.html'}
 assert set(root.glob('*.html')) == {root / 'index.html', root / 'privacy.html', root / 'consultation.html', root / 'leaky-business.html'}
 for name in files:
     source = root / name
@@ -129,5 +129,5 @@ assert '"run_worker_first": ["/api/*", "/assessment"]' in wrangler and '"entrypo
 assert not (root / 'dist' / 'worker').exists() and 'worker/index.js' not in files
 headers = (root / '_headers').read_text()
 assert headers.count('https://challenges.cloudflare.com') == 2 and '\n! ' not in headers, 'Turnstile is allowed on the homepage only, without detach rules'
-assert headers.count('Content-Security-Policy:') == 5, 'One policy per path: /:file, /assets/*, bridge, admin and the homepage'
+assert headers.count('Content-Security-Policy:') == 6, 'One policy per path: /:file, /assets/*, bridge, booking, admin and the homepage'
 print(f'PASS: static homepage and privacy notice rendered from content/; {years}-year counter and SEO; social card {cards[0].split("/")[-1]} (1200x630); contact form {"present" if has_contact else "not on the page"}; site Worker /api/* and /assessment only; local assets and {len(brands)} logo paths; homepage and privacy sitemap; {len(files)} production files')

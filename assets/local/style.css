@@ -28,3 +28,18 @@ h2{font:400 2rem/1.2 "Noto Serif Display",serif;color:var(--ink);margin-top:2em}
 .cta{display:inline-block;background:var(--ink);color:white;padding:.8rem 1rem;text-decoration:none}
 li{border-top:1px solid #91aca6;padding:.7rem}
 @media(max-width:750px){.hero{display:flex;flex-direction:column;gap:0}figure{width:65%}}
+.workspace{max-width:72rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.toolbar label{margin:.25rem}
+.toolbar button,.calendar button{padding:.5rem;font-size:.9rem}
+.toolbar button[aria-pressed=true]{outline:3px solid #bd7c32;outline-offset:1px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.calendar.day{grid-template-columns:1fr}
+.calendar article{padding:.3rem;min-height:5rem;background:#eeeadd}
+.calendar article.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.calendar article>*{display:block}
+.calendar button{background:transparent;color:var(--ink);max-width:100%;text-align:left;overflow-wrap:anywhere}
+.calendar .event{background:var(--ink);color:white;margin:.25rem 0}
+#calendar button,#appointment button,#choices button{margin:.18rem}
+#choices button{display:block}
+@media(max-width:850px){.calendar{grid-template-columns:1fr}.calendar i{display:none}.calendar article{min-height:0}}

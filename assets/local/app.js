@@ -1,3 +1,4 @@
+import {mountCalendar} from "./calendar.js";
 const $=selector=>document.querySelector(selector);
 const status=$('[role=status]');
 function message(text){status.textContent=text;if(text) status.focus()}
@@ -6,7 +7,7 @@ async function api(path,data){
   const headers={'Content-Type':'application/json'};
   if(key) headers.Authorization='Bearer '+key;
   const response=await fetch('/api/local/'+path,data?{method:'POST',body:JSON.stringify(data),headers}:{});
-  if(!response.ok) throw Error(response.status===401?'Check your administrator key.':response.status===422?
+  if(!response.ok) throw Error(response.status===401?'Check your administrator key.':response.status===409?'The appointment changed. Refresh the calendar.':response.status===422?
     'Please check your answers, including the phone number.':'Unable to process your request. Please try again.');
   return response.json();
 }
@@ -40,7 +41,8 @@ if(form){
       try{
         const touch=Object.fromEntries(new URLSearchParams(location.search));
         touch.referrer=document.referrer;
-        const result=await api('apply',{...Object.fromEntries(fields),acknowledged:fields.has('acknowledged'),priorities,touch});
+        const result=await api('apply',{...Object.fromEntries(fields),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,acknowledged:fields.has('acknowledged'),priorities,touch});
+        if(result.token){location.assign('/consultation/book#'+result.token);return}
         form.hidden=true;
         message(result.qualification==='qualified'?'Thank you. Your application qualifies for a consultation.':
           'Thank you for sharing your plans. A consultation may be more useful when you’re ready to invest in improvements.');
@@ -54,6 +56,7 @@ if(form){
   async function load(){
     try{
       const data=await api('records',{...Object.fromEntries(new FormData($('#search'))),offset});
+      if(login.hidden===false)mountCalendar($('#calendar'),data=>api('calendar',data));
       login.hidden=true;section.hidden=false;
       $('#summary').textContent=Object.entries(data.summary).map(([label,n])=>n+' '+label).join(' · ');
       records.replaceChildren();
@@ -64,6 +67,12 @@ if(form){
         for(const [label,value] of Object.entries(JSON.parse(row.answers||'{}')))
           list.append(element('dt',label),element('dd',String(value)));
         item.append(list);
+        const history=JSON.parse(row.history||'[]');
+        if(history.length)item.append(element('h3','Appointment history · London time'));
+        for(const event of history){
+          const when=new Date(event.slot).toLocaleString('en-GB',{timeZone:'Europe/London'});
+          item.append(element('p',when+' · '+event.action+(event.outcome?' · '+event.outcome:'')));
+        }
         for(const note of JSON.parse(row.notes)) item.append(element('p',note));
         const note=element('textarea',''),save=element('button','Save note');
         note.setAttribute('aria-label','New prospect note');note.maxLength=3000;
@@ -84,5 +93,5 @@ if(form){
   $('#search').onsubmit=e=>{e.preventDefault();offset=0;load()};
   $('#previous').onclick=()=>{offset-=50;load()};
   $('#next').onclick=()=>{offset+=50;load()};
-  window.addEventListener('pagehide',()=>{records.replaceChildren();section.hidden=true;key='';login.hidden=false});
+  window.addEventListener('pagehide',()=>{records.replaceChildren();$('#calendar').replaceChildren();section.hidden=true;key='';login.hidden=false});
 }
