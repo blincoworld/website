@@ -6,8 +6,8 @@ Prepared 14 December 2026. Nothing has been deployed, pushed or migrated. Every 
 
 | System | Source | Commit | Notes |
 |---|---|---|---|
-| Clinics backend (Worker `clinics`, D1 `clinics-calculator`) | `~/projects/lb-clinics`, branch `feature/leaky-business` | `9e4893d` | Migrations 0005–0009 (additive). LB flags `false`. |
-| Website (Worker `piers-portfolio-static`) | `~/projects/lb-site`, branch `feature/leaky-business` | `3ccd51c` + this plan | Deploys through the existing GitHub Action on `main`. |
+| Clinics backend (Worker `clinics`, D1 `clinics-calculator`) | `~/projects/lb-clinics`, branch `feature/leaky-business` | `adc166e` | Migrations 0005–0009 (additive). LB flags `false`. |
+| Website (Worker `piers-portfolio-static`) | `~/projects/lb-site`, branch `feature/leaky-business` | `72b005a` and later on the branch | Deploys through the existing GitHub Action on `main`. |
 | Outreach (Worker `outreach`) | `~/projects/outreach-lb`, branch `lb-mail-subjects` | `cfc3f64` | Two subject lines added to `ConsultationMail`. Builds on `consultation-mail` (`f29ada7`), which exists **only locally**: it is on neither GitHub nor `main`. |
 | MailerLite automation `206815155882821225` | dashboard | n/a | Stays inactive. Day 2 delay correction and read-back: see the MailerLite section. |
 
@@ -78,8 +78,7 @@ You run the live journey: guide request, download, application and booking. In t
 
 1. **Guide email:** set `LB_GUIDE_MAIL_ENABLED=true` and redeploy clinics. Request the guide once without ticking the box and check that the email arrives. Requests older than 24 hours have already expired, so there's no backlog.
 2. **MailerLite:**
-   - Record the three LB group IDs in `wrangler.jsonc`.
-   - Confirm the corrected delays have been read back.
+   - The group IDs are already in `wrangler.jsonc`, and the corrected delays were read back on 14 December.
    - Activate automation `206815155882821225` in MailerLite.
    - Set `LB_MARKETING_ENABLED=true` and redeploy.
    - Check the dashboard for pending `marketing` jobs first. Anything older than 7 days expires on its own.
