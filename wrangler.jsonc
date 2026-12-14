@@ -25,6 +25,7 @@
   // SiteIngest entrypoints (no public URL): the Back Office's for visit pings and the contact form, Outreach's for the
   // pre-call assessment. If one is down, pings are dropped and the form says "please email me instead".
   "services": [
+    { "binding": "LOCAL_BUSINESS", "service": "clinics", "entrypoint": "LocalBusiness" },
     { "binding": "BACK_OFFICE", "service": "website-refresh-outreach", "entrypoint": "SiteIngest" },
     { "binding": "OUTREACH", "service": "outreach", "entrypoint": "SiteIngest" }
   ],

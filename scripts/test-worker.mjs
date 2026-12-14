@@ -159,4 +159,19 @@ await test('visit pings and the contact form still go to the Back Office, never 
   assert.deepEqual(bo.seen.map(r => r.url), ['https://back-office.internal/enquiry', 'https://back-office.internal/visit']);
 });
 
+await test('only successful PDF responses are attributed and tracking failure never blocks delivery',async()=>{
+  const click=new Request(SITE+'/api/local/download',{headers:{Cookie:'lb_guide=sample; unrelated=private'}});
+  const backend=backOffice(()=>{throw Error('offline')});
+  const env={ASSETS:assets,LOCAL_BUSINESS:backend};
+  assert.equal((await worker.fetch(click,env,ctx)).status,503);
+  assert.equal(backend.seen.length,0);
+  env.ASSETS={fetch:async()=>new Response('%PDF-test',{headers:{'Content-Type':'application/pdf'}})};
+  const pdf=await worker.fetch(click,env,ctx);
+  assert.equal(await pdf.text(),'%PDF-test');
+  await settle();
+  assert.equal(backend.seen[0].headers['x-guide-receipt'],'sample');
+  assert.equal(backend.seen[0].headers.cookie,undefined);
+  assert.equal((await worker.fetch(post('/api/local/delivered',{}),env,ctx)).status,404);
+});
+
 console.log(`${passed} worker tests passed`);

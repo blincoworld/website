@@ -1,0 +1,60 @@
+:root{background:#faf7ef;color:#263230;font:18px/1.55 Lato,Arial,sans-serif;--ink:#075953;accent-color:var(--ink)}
+main{max-width:42rem;margin:auto;padding:4vw 4vw 12vh;overflow-wrap:anywhere}
+header{border-bottom:3px solid var(--ink);font-size:.76rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;padding-bottom:1rem}
+h1,legend{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,7vw,4.1rem);margin:.7em 0 .35em}
+legend{font-size:1.65rem;color:var(--ink)}
+fieldset{margin:2.5rem 0 .5rem;padding:0;border:0;min-width:0}
+label,details{display:block;margin:1rem 0}
+input,textarea,select,button{font:inherit;box-sizing:border-box;border:1px solid #748a82;border-radius:3px;padding:.65rem;color:inherit}
+input:not([type=checkbox],[type=radio]),textarea,select{display:block;width:100%;margin-top:.3rem;background:#fffdf8}
+textarea{min-height:6rem}
+input:is([type=checkbox],[type=radio]){width:1.1rem;height:1.1rem;flex:none;margin:.25rem .7rem 0 0}
+label:has(input:is([type=checkbox],[type=radio])){display:flex}
+button{background:var(--ink);color:white;padding:.8rem 1.4rem;border:0;cursor:pointer}
+button:disabled{opacity:.55}
+details{padding:1rem;background:#eaece1}
+summary,a,header{color:var(--ink);cursor:pointer}
+dt{font-weight:bold}dd{margin:0 0 .75rem;white-space:pre-wrap}
+@font-face{font-family:Lato;src:url(lato.woff2);font-display:swap}
+@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display.woff2);font-display:swap}
+.feature{max-width:65rem}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}
+.hero h1{font-size:clamp(2rem,4.2vw,3.6rem)}
+figure{margin:2rem auto;width:85%;position:relative;transform:perspective(1300px) rotateY(-14deg) rotateZ(4deg);box-shadow:2px 3px #c7c4b9,5px 6px #fff,7px 8px #b9b6ae,9px 10px #fafafa,11px 12px #928c7c,18px 32px 45px #30241040}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17251540,transparent 2%,#10190518 3%,transparent 5%)}
+figure img{width:100%;display:block}
+h2{font:400 2rem/1.2 "Noto Serif Display",serif;color:var(--ink);margin-top:2em}
+.cta{display:inline-block;background:var(--ink);color:white;padding:.8rem 1rem;text-decoration:none}
+li{border-top:1px solid #91aca6;padding:.7rem}
+@media(max-width:750px){.hero{display:flex;flex-direction:column;gap:0}figure{width:65%}}
+.workspace{max-width:72rem}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.toolbar label{margin:.25rem}
+.toolbar button,.calendar button{padding:.5rem;font-size:.9rem}
+.toolbar button[aria-pressed=true]{outline:3px solid #bd7c32;outline-offset:1px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.calendar.day{grid-template-columns:1fr}
+.calendar article{padding:.3rem;min-height:5rem;background:#eeeadd}
+.calendar article.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.calendar article>*{display:block}
+.calendar button{background:transparent;color:var(--ink);max-width:100%;text-align:left;overflow-wrap:anywhere}
+.calendar .event{background:var(--ink);color:white;margin:.25rem 0}
+#calendar button,#appointment button,#choices button{margin:.18rem}
+#choices button{display:block}
+@media(max-width:850px){.calendar{grid-template-columns:1fr}.calendar i{display:none}.calendar article{min-height:0}}
+#capacity{border-top:2px solid var(--ink);margin-top:2.5rem}
+#capacity button,#records button{margin:.4rem .4rem .4rem 0;max-width:100%;overflow-wrap:anywhere}
+#capacity small{display:block}
+#capacity [role=status]{font-weight:bold}
+#segments h3{margin-bottom:.15rem}
+#segments p{margin-top:0}
+.deck{font:1.3rem/1.4 "Noto Serif Display",serif;color:var(--ink);margin:1.4rem 0}
+.signup{display:grid;grid-template-columns:1fr 1fr;gap:5vw;border-top:1px solid var(--ink);margin-top:2rem;padding-top:2rem}
+.signup h2,#introduction h2{margin-top:1em}
+#guide{padding:1rem 1.5rem;background:#eaece1}
+#guide label:has(input[type=checkbox]){font-size:.9rem}
+#guide button{width:100%}
+#introduction{border-top:1px solid var(--ink);margin-top:2rem}
+[data-availability]{color:var(--ink);font-weight:bold}
+@media(max-width:750px){.signup{display:block}#guide{padding:1rem}.feature figure{margin:1rem auto}}

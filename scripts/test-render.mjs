@@ -146,7 +146,7 @@ test('the privacy notice renders from content/privacy.json, with the footer link
   const out = renderSite(b, { year: Number(/© (\d{4})/.exec(read('index.html'))[1]) });
   assert.equal(out['privacy.html'], read('privacy.html'));
   assert.match(out['privacy.html'], /<link rel="canonical" href="https:\/\/piersblinco\.com\/privacy">/);
-  assert.match(out['privacy.html'], /<h1>Privacy notice<\/h1><p class="legal-updated">Last updated 6 November 2026<\/p>/);
+  assert.match(out['privacy.html'], /<h1>Privacy notice<\/h1><p class="legal-updated">Last updated 14 December 2026<\/p>/);
   for (const html of [out['index.html'], out['privacy.html']]) assert.match(html, /<p class="footer-links"><a href="\/privacy">Privacy notice<\/a><\/p>/);
   // Not rendered in the editor preview, or without the page in the bundle.
   assert.equal(renderSite(b, { year: 2026, preview: true })['privacy.html'], undefined);
