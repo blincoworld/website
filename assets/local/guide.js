@@ -5,6 +5,7 @@ form.onsubmit=async event=>{
   button.disabled=true;
   const {firstName,email,consent}=form.elements;
   const touch=Object.fromEntries(new URLSearchParams(location.search));
+  touch.variant=form.dataset.variant||'leaky-business';
   touch.referrer=document.referrer;
   const data={firstName:firstName.value,email:email.value,consent:consent.checked,touch};
   try{

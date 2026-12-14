@@ -14,7 +14,7 @@ for(const width of [375,1440]){
  const fits=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
  assert(await fits());
  for(const [k,v] of Object.entries({name:'Example Test',email:'test'+width+'@example.org',phone:'020 7946 0123',business:'Demo',industry:'Windows',trading:'5 years',frustration:'Calls',ambition:'Grow',goal:'Bookings',start:'Soon'}))await p.fill('[name='+k+']',v);
- await p.selectOption('select',{index:1});
+ await p.selectOption('[name=sector]',width===375?'other':'dental');await p.selectOption('[name=turnover]',{index:1});
  for(const name of ['priorities','investment','acknowledged'])await p.locator('[name='+name+']').first().check();
  p.on('dialog',dialog=>dialog.accept());
  await p.click('button');await p.waitForURL('**/consultation/book');

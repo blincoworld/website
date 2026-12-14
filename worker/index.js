@@ -95,7 +95,7 @@ async function assessment(request, env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/local/")) return local(request,env,url);
+    if (url.pathname.startsWith("/api/local/")) return local(request,env,url,ctx);
     if (url.pathname === ASSESSMENT_PAGE || url.pathname === ASSESSMENT_SUBMIT) return assessment(request, env, url);
     const target = ROUTES[url.pathname];
     // Any other /api/* path (and anything else that reaches here): whatever the static assets say, i.e. 404.

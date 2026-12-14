@@ -1,3 +1,4 @@
+import {mountCapacity} from "./capacity.js";
 import {mountCalendar} from "./calendar.js";
 const $=selector=>document.querySelector(selector);
 const status=$('[role=status]');
@@ -7,6 +8,7 @@ async function api(path,data){
   const headers={'Content-Type':'application/json'};
   if(key) headers.Authorization='Bearer '+key;
   const response=await fetch('/api/local/'+path,data?{method:'POST',body:JSON.stringify(data),headers}:{});
+  if(!response.ok&&path==='capacity')throw Error((await response.json()).error||'Unable to update this month.');
   if(!response.ok) throw Error(response.status===401?'Check your administrator key.':response.status===409?'The appointment changed. Refresh the calendar.':response.status===422?
     'Please check your answers, including the phone number.':'Unable to process your request. Please try again.');
   return response.json();
@@ -22,6 +24,7 @@ if(form){
   const submit=$('button');
   try{
     const options=await api('options');
+    for(const [id,label] of Object.entries(options.industries))form.elements.sector.add(new Option(label,id));
     for(const band of options.turnover) form.elements.turnover.add(new Option(band,band));
     function choice(name,value,text,type){
       const label=element('label','');
@@ -51,18 +54,44 @@ if(form){
     submit.disabled=false;
   }catch(error){message(error.message)}
 }else{
-  let offset=0;
+  let offset=0,linkClient;
   const login=$('#login'), section=$('section'), records=$('#records');
   async function load(){
     try{
       const data=await api('records',{...Object.fromEntries(new FormData($('#search'))),offset});
-      if(login.hidden===false)mountCalendar($('#calendar'),data=>api('calendar',data));
+      const names={...data.industries,unclassified:'Industry not provided'};
+      if(!login.hidden){
+        mountCalendar($('#calendar'),data=>api('calendar',data));
+        linkClient=mountCapacity($('#capacity'),data=>api('capacity',data));
+        const industry=$('#search').elements.sector;
+        industry.length=1;
+        for(const [id,name] of Object.entries(names))industry.add(new Option(name,id));
+      }
+      $('#segments').replaceChildren();
+      for(const group of data.segments){
+        $('#segments').append(element('h3',names[group.sector]),element('p',
+          group.contacts+' contacts · '+group.applicants+' applicants · '+group.qualified+' qualified · '+group.clients+' clients'));
+      }
       login.hidden=true;section.hidden=false;
       $('#summary').textContent=Object.entries(data.summary).map(([label,n])=>n+' '+label).join(' · ');
       records.replaceChildren();
       for(const row of data.records.slice(0,50)){
         const item=element('details','');
-        item.append(element('summary',row.email+' · '+(row.qualification||'Guide request')));
+        item.append(element('summary',row.email+' · '+(row.client_at?'Client':row.waiting?'Qualified, awaiting booking':row.qualification||'Guide request')));
+        item.append(element('p',names[row.sector]));
+        if(row.requested_at)item.append(element('p',row.downloaded_at?'Guide served · '+new Date(row.downloaded_at).toLocaleDateString('en-GB'):'Guide requested'));
+        for(const [title,value] of [['First visit',row.first_touch],['Latest visit',row.latest_touch]]){
+          const touch=JSON.parse(value);
+          if(Object.keys(touch).length)item.append(element('p',title+' · '+Object.entries(touch).map(([k,v])=>k+' '+v).join(' · ')));
+        }
+        const reserve=element('button','Link to implementation register');
+        reserve.onclick=()=>linkClient({id:row.id,email:row.email,business:JSON.parse(row.answers||'{}').business});
+        const client=element('button',row.client_at?'Remove client status':'Mark as client');
+        client.onclick=async()=>{
+          if(!confirm(client.textContent+' for '+row.email+'? This does not change implementation reservations.'))return;
+          try{await api('client',{id:row.id,client:!row.client_at});await load()}catch(error){message(error.message)}
+        };
+        item.append(client,reserve);
         const list=element('dl','');
         for(const [label,value] of Object.entries(JSON.parse(row.answers||'{}')))
           list.append(element('dt',label),element('dd',String(value)));
@@ -93,5 +122,5 @@ if(form){
   $('#search').onsubmit=e=>{e.preventDefault();offset=0;load()};
   $('#previous').onclick=()=>{offset-=50;load()};
   $('#next').onclick=()=>{offset+=50;load()};
-  window.addEventListener('pagehide',()=>{records.replaceChildren();$('#calendar').replaceChildren();section.hidden=true;key='';login.hidden=false});
+  window.addEventListener('pagehide',()=>{records.replaceChildren();$('#calendar').replaceChildren();$('#capacity').replaceChildren();$('#segments').replaceChildren();section.hidden=true;key='';login.hidden=false});
 }
