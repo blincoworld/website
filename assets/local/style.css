@@ -1,31 +1,36 @@
 :root{background:#faf7ef;color:#263230;font:18px/1.55 Lato,Arial,sans-serif;--ink:#075953;accent-color:var(--ink)}
 main{max-width:42rem;margin:auto;padding:4vw 4vw 12vh;overflow-wrap:anywhere}
 header{border-bottom:3px solid var(--ink);font-size:.76rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;padding-bottom:1rem}
-h1,legend{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}
+h1,legend{font-family:"Noto Serif Display",Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.035em}
 h1{font-size:clamp(2.3rem,7vw,4.1rem);margin:.7em 0 .35em}
 legend{font-size:1.65rem;color:var(--ink)}
 fieldset{margin:2.5rem 0 .5rem;padding:0;border:0;min-width:0}
 label,details{display:block;margin:1rem 0}
+label{font-weight:500}label:has(input:is([type=checkbox],[type=radio])){font-weight:400}
+h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:600}
 input,textarea,select,button{font:inherit;box-sizing:border-box;border:1px solid #748a82;border-radius:3px;padding:.65rem;color:inherit}
 input:not([type=checkbox],[type=radio]),textarea,select{display:block;width:100%;margin-top:.3rem;background:#fffdf8}
 textarea{min-height:6rem}
 input:is([type=checkbox],[type=radio]){width:1.1rem;height:1.1rem;flex:none;margin:.25rem .7rem 0 0}
 label:has(input:is([type=checkbox],[type=radio])){display:flex}
-button{background:var(--ink);color:white;padding:.8rem 1.4rem;border:0;cursor:pointer}
+button{background:var(--ink);color:white;padding:.8rem 1.4rem;border:0;cursor:pointer;font-weight:600}
 button:disabled{opacity:.55}
 details{padding:1rem;background:#eaece1}
 summary,a,header{color:var(--ink);cursor:pointer}
 dt{font-weight:bold}dd{margin:0 0 .75rem;white-space:pre-wrap}
-@font-face{font-family:Lato;src:url(lato.woff2);font-display:swap}
-@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display.woff2);font-display:swap}
+@font-face{font-family:Lato;src:url(lato.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(lato-700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:"Noto Serif Display";src:url(noto-serif-display-700.woff2);font-weight:700;font-display:swap}
 .feature{max-width:65rem}
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}
 .hero h1{font-size:clamp(2rem,4.2vw,3.6rem)}
 figure{margin:2rem auto;width:85%;position:relative;transform:perspective(1300px) rotateY(-14deg) rotateZ(4deg);box-shadow:2px 3px #c7c4b9,5px 6px #fff,7px 8px #b9b6ae,9px 10px #fafafa,11px 12px #928c7c,18px 32px 45px #30241040}
 figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17251540,transparent 2%,#10190518 3%,transparent 5%)}
 figure img{width:100%;display:block}
-h2{font:400 2rem/1.2 "Noto Serif Display",serif;color:var(--ink);margin-top:2em}
-.cta{display:inline-block;background:var(--ink);color:white;padding:.8rem 1rem;text-decoration:none}
+h2{font:600 2rem/1.2 "Noto Serif Display",serif;color:var(--ink);margin-top:2em}
+.cta{display:inline-block;background:var(--ink);color:white;padding:.8rem 1rem;text-decoration:none;font-weight:600}
 li{border-top:1px solid #91aca6;padding:.7rem}
 @media(max-width:750px){.hero{display:flex;flex-direction:column;gap:0}figure{width:65%}}
 .workspace{max-width:72rem}
@@ -58,3 +63,72 @@ li{border-top:1px solid #91aca6;padding:.7rem}
 #introduction{border-top:1px solid var(--ink);margin-top:2rem}
 [data-availability]{color:var(--ink);font-weight:bold}
 @media(max-width:750px){.signup{display:block}#guide{padding:1rem}.feature figure{margin:1rem auto}}
+
+/* The Leaky Business landing page */
+.lp{max-width:74rem;padding-top:1.1rem}
+.lp header{padding-bottom:.7rem}
+.lp p{margin:.7em 0}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 .6rem!important}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"head form" "more form";grid-template-rows:auto 1fr;column-gap:3.5rem;align-items:start;margin-top:1.2rem}
+.lp-head{grid-area:head}.lp-more{grid-area:more}.lp-card{grid-area:form}
+.lp h1{font-size:clamp(2.2rem,3.9vw,3.45rem);line-height:1.04;margin:0 0 .9rem;color:#0b4541}
+.lp-lead{font-size:1.18rem}
+.lp-more p{font-size:1.02rem}
+#guide.lp-card{background:#fffdf8;border:1px solid #d9d2bf;border-top:5px solid var(--ink);box-shadow:0 18px 40px -22px #0b45415c;padding:.95rem 1.4rem .8rem;font-size:.95rem}
+.lp-card h2{font-size:1.38rem;margin:0 0 .5rem;line-height:1.15}
+.lp-book{display:flex;gap:1.1rem;align-items:center}
+.lp-book img{width:90px;height:auto;flex:none;margin:-.2rem 0 -.4rem -.3rem;filter:drop-shadow(0 6px 10px #0003)}
+.lp-title{font:700 1.3rem/1.1 "Noto Serif Display",serif;color:#0b4541;margin:0 0 .35rem!important}
+.lp-sub{font:600 .98rem/1.3 "Noto Serif Display",serif;margin:0!important}
+.lp-intro{font-size:.88rem;line-height:1.45;margin:.6rem 0 0!important}
+.lp-fields{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.lp-card label{margin:.4rem 0;font-size:.9rem}
+.lp-card input:not([type=checkbox]){padding:.5rem .65rem;margin-top:.2rem}
+.lp-card .consent{font-size:.78rem;line-height:1.42;color:#3c4744;margin:.55rem 0 .65rem}
+.lp-card button{width:100%;font-size:1.08rem;padding:.8rem;letter-spacing:.01em;margin-top:.15rem}
+.lp-card button:not(:disabled):hover,.cta:hover{background:#0b4541}
+.assure{font-size:.84rem;font-weight:700;color:var(--ink);text-align:center;margin:.45rem 0 .1rem!important;letter-spacing:.02em}
+.lp-card [role=status]{margin:0!important;font-weight:700;color:#8a2c12}
+.lp-card [role=status]:empty{display:none}
+.lp-card small{display:block;text-align:center;font-size:.78rem}
+.lp section:not(.lp-head,.lp-more){border-top:1px solid #c9d3cd;margin-top:3.2rem;padding-top:.4rem}
+.lp section>h2{font-size:clamp(1.65rem,2.6vw,2.2rem);font-weight:700;color:#0b4541;max-width:40rem}
+.lp-band>*,.lp-money>*,.lp-close>*{max-width:44rem}
+.lp-leaks>h2,.lp-leaks>p{max-width:52rem}
+.pull,.lp-strong{font:700 1.3rem/1.35 "Noto Serif Display",serif;color:#0b4541}
+.pull{border-left:4px solid #c08a2c;padding-left:1rem}
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin:1.4rem 0}
+.leaks article{background:#fffdf8;border:1px solid #ddd6c4;padding:1.2rem 1.3rem}
+.leaks span{font:700 1.9rem/1 "Noto Serif Display",serif;color:#c08a2c}
+.leaks h3{font-size:1.25rem;line-height:1.2;color:#0b4541;margin:.5rem 0}
+.leaks p{font-size:.98rem}
+.again{margin-top:1.6rem!important}
+.lp .cta{padding:.9rem 1.8rem;font-size:1.08rem}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4rem 0 .3rem}
+.figures p{margin:0!important;background:#0b4541;color:#f6eedb;padding:1.2rem 1.4rem;font-size:1.05rem}
+.figures strong{display:block;font:700 clamp(2.4rem,5vw,3.4rem)/1 "Noto Serif Display",serif;color:#fff;margin-bottom:.3rem}
+.note{font-size:.84rem;color:#55625e}
+.about{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start;margin-top:1rem}
+.about img{width:200px;height:200px;border-radius:50%;object-fit:cover;background:#e9e3d2;border:4px solid #fffdf8;box-shadow:0 8px 24px -12px #0006}
+.lp-about h3{font-size:1.2rem;color:#0b4541;margin:2rem 0 .8rem}
+.logos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem}
+.logos li{border:1px solid #ddd6c4;background:#fff;padding:.5rem;display:flex;align-items:center}
+.logos img{width:100%;height:auto;display:block}
+.lp-close .assure{text-align:left}
+@media(max-width:900px){.leaks{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){
+ .lp{padding-top:1rem}
+ .lp-hero{display:flex;flex-direction:column;margin-top:1.1rem}
+ .lp h1{font-size:2.05rem}
+ .lp-lead{font-size:1.05rem;margin-bottom:1rem!important}
+ #guide.lp-card{order:2;padding:.9rem 1rem .8rem}
+ .lp-more{order:3;margin-top:1.4rem}
+ .lp-card h2{font-size:1.3rem}
+ .lp-book img{width:70px}
+ .lp-title{font-size:1.2rem}.lp-sub{font-size:.95rem}
+ .lp-fields{grid-template-columns:1fr;gap:0}
+ .lp-intro{font-size:.9rem}
+ .figures{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr;gap:1rem}.about img{width:140px;height:140px}
+ .lp .cta{display:block;text-align:center}
+}
