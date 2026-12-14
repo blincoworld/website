@@ -66,7 +66,7 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 .hero{padding:1.5rem 0 2.4rem;background:radial-gradient(45% 70% at 50% 45%,#EFE5CF 0%,transparent 70%),var(--cream)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;grid-template-areas:"intro book form" "more book form";column-gap:2.2rem;align-items:start}
 .hero-intro{grid-area:intro}.hero-more{grid-area:more}.hero-book{grid-area:book}.form-card{grid-area:form}
-.hero h1{font-size:clamp(2.3rem,3.85vw,3.55rem);font-weight:800;line-height:1.06;margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.2rem,3.55vw,3.05rem);font-weight:800;line-height:1.06;margin-bottom:1.1rem}
 .hero-intro p:last-child{font-size:1.15rem}.hero-more p{font-size:1.06rem}
 .hero-book{align-self:center;display:flex;justify-content:center}
 .hero-book img{width:112%;max-width:350px;margin:0 -10% 0 -2%;filter:drop-shadow(0 30px 30px #082F2852)}
@@ -76,7 +76,7 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 .form-card h2{font-size:2.05rem;font-weight:800;line-height:1.08;margin-bottom:.55rem;letter-spacing:-.03em}
 .form-card .guide-name{font:700 1rem/1.35 var(--font-head);color:var(--forest);margin:0 0 .3rem}
 .form-card .guide-name span{font-weight:700;color:var(--charcoal)}
-.form-card .intro{font-size:.93rem;line-height:1.45;color:var(--muted);margin:0 0 .55rem}
+.form-card .intro{font-size:.95rem;line-height:1.45;color:var(--charcoal);margin:0 0 .5rem}
 .field{display:block;font:500 .93rem/1.3 var(--font-body);color:var(--charcoal);margin:0 0 .5rem}
 .field input{display:block;width:100%;margin-top:.3rem;font:400 1rem/1.3 var(--font-body);color:var(--charcoal);background:var(--white);border:1px solid #CFC6B2;border-radius:var(--radius-sm);padding:.6rem .8rem}
 .field input:focus{border-color:var(--forest);outline:2px solid #123D3533;outline-offset:0}
@@ -85,7 +85,8 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 .form-card [role=status]{font:600 .85rem/1.4 var(--font-body);color:#9A2F14;margin:.5rem 0 0}
 .form-card [role=status]:empty{display:none}
 .form-card .assure,.form-card .privacy{text-align:center}
-.form-card .btn{font-size:1.2rem;padding:1.15rem 1.5rem;box-shadow:0 14px 26px -14px #082F28}
+.form-card .intro--points{font-weight:600;color:var(--forest);margin-bottom:.7rem}
+.form-card .btn{font-size:1.1rem;padding:1.15rem 1.1rem;box-shadow:0 14px 26px -14px #082F28}
 .privacy{font-size:.8rem;margin:.15rem 0 0}
 
 /* Dark statement band */
@@ -115,6 +116,7 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 .revenue-head{text-align:center;max-width:780px;margin:0 auto 2.2rem}
 .revenue-head .lede{margin:.9rem auto 0;font-size:1.2rem}
 .revenue .statement{text-align:center;margin:1.8rem auto 0;font-size:clamp(1.3rem,2.2vw,1.65rem)}
+.revenue .question{text-align:center;margin:.6rem auto 0;font:700 clamp(1.05rem,1.6vw,1.2rem)/1.4 var(--font-head);color:var(--gold-dark)}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
 .tiles .tile{display:flex;flex-direction:column;justify-content:flex-end}
 .tiles .tile--year{background:radial-gradient(80% 100% at 100% 0%,#2A6150 0%,transparent 60%),linear-gradient(160deg,#0E3A31 0%,#082F28 100%);border:2px solid var(--gold);border-top-width:4px;box-shadow:0 24px 44px -22px #082F28}
@@ -142,11 +144,16 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 .closing p{font-size:1.15rem;max-width:40rem;margin-left:auto;margin-right:auto}
 .closing .statement{color:var(--gold-light);font-size:clamp(1.3rem,2.3vw,1.7rem);margin:1.3rem auto 0}
 .closing .assure{color:#C9D3CE}
+.slips{list-style:none;margin:0 auto 1.3rem;padding:0;display:flex;flex-direction:column;align-items:center;gap:.45rem;font:700 1.12rem/1.4 var(--font-head);color:var(--white)}
+.slips li{display:flex;align-items:center;gap:.55rem}
+.slips li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
 .btn--gold{background:var(--gold);color:var(--forest-dark)!important;box-shadow:0 16px 30px -16px #000}
 .btn--gold:hover{background:var(--gold-light)}
 
 .lede{margin-top:1.1rem;font-size:1.06rem}
 .cta-row{margin-top:1.8rem}
+@media(min-width:521px){.btn{white-space:nowrap}}
+
 /* Credibility strip */
 .proof{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .proof ul{list-style:none;margin:0;padding:1rem 0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem 2rem}
@@ -174,10 +181,10 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 }
 @media(max-width:860px){
   .tagline{display:none}
-  .hero{padding-top:1.1rem}
+  .hero{padding-top:.9rem}
   .site-header .wrap{min-height:50px}
-  .rule{margin-bottom:.9rem}
-  .hero .wrap{display:flex;flex-direction:column;gap:1.15rem}
+  .rule{margin-bottom:.7rem}
+  .hero .wrap{display:flex;flex-direction:column;gap:1rem}
   .hero-more{margin-top:0}
   .hero-intro{order:1}.form-card{order:2}.hero-book{order:3;justify-content:center}.hero-more{order:4}
   .hero-book img{width:100%;margin:0;max-width:220px}
@@ -194,13 +201,14 @@ body.v3{margin:0;background:var(--cream);color:var(--charcoal);font:400 1.0625re
 @media(max-width:520px){
   body.v3{font-size:1rem}
   .brand b{font-size:.78rem;letter-spacing:.12em}.brand span{font-size:.9rem}
-  .hero h1{font-size:2.05rem}
+  .hero h1{font-size:1.85rem}
   .form-card{padding:1.15rem 1.05rem 1rem}
   .tile strong{font-size:2.4rem}.tiles .tile--year strong{font-size:2.9rem}
   .logo-grid{grid-template-columns:repeat(2,1fr)}.logo-grid li{min-height:70px}
-  .form-card h2{font-size:1.55rem}
+  .form-card h2{font-size:1.45rem}
   .form-card .guide-name{font-size:.93rem}.form-card .intro{font-size:.9rem;margin-bottom:.45rem}
-  .hero-intro p:last-child{font-size:1.05rem}.eyebrow{font-size:.7rem}
+  .hero-intro p:last-child{font-size:1rem}
+  .form-card .intro{font-size:.9rem}.eyebrow{font-size:.7rem}
   .field{margin-bottom:.4rem}
   .btn--large{width:100%;padding:1.15rem 1.2rem}
 }
