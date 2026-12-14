@@ -45,7 +45,7 @@ export async function browser(directory) {
   let socket;
   try {
     const origin = await new Promise((resolve,reject)=>{
-      let output='';const timer=setTimeout(()=>reject(Error('Chrome start timeout')),10000);
+      let output='';const timer=setTimeout(()=>reject(Error('Chrome start timeout: '+output.slice(-2000))),Number(process.env.CHROME_START_TIMEOUT_MS)||60000);
       chrome.stderr.on('data',chunk=>{output+=chunk;const match=output.match(/DevTools listening on ws:\/\/(127\.0\.0\.1:\d+)/);if(match){clearTimeout(timer);resolve('http://'+match[1]);}});
       chrome.once('error',error=>{clearTimeout(timer);reject(error);});
     });
