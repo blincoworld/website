@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/assets/local/v3-50994c7365.css">
 <link rel="stylesheet" href="/growth/style.css">
 <link rel="stylesheet" href="/growth/letter.css">
+<script src="/growth/calculator.js" defer></script>
 </head>
 <body class="v3">
 <header><a href="/growth">Piers Blinco</a><span>Revenue Growth Partnership</span></header>
@@ -14,6 +15,7 @@
 <section class="intro"><div><p><strong>An open letter to established business owners who want more from their business — and more from their life.</strong></p>
 <h1>My goal is to double your business revenue over the next 12 months. And I'm prepared to put my own fees on the line.</h1>
 <p><strong>I'll build the systems. I'll manage the technology. I'll help you grow your business. You concentrate on doing what you do best.</strong></p>
+<p>If we don't achieve our agreed revenue target within 12 months, you can walk away with a full refund of your programme fees, subject to our agreed guarantee terms.</p>
 <div class="action"><a class="btn" href="/growth/apply">See If Your Business Qualifies</a><small>Free to apply. No obligation. Every application personally reviewed.</small></div></div><img src="/assets/local/piers-portrait.webp" width="800" height="800" alt="Piers Blinco" fetchpriority="high"></section>
 <article>
 <section class="opening">
@@ -88,6 +90,32 @@
 <p>But for a business currently generating £60,000 a year, it demonstrates something important.</p>
 <p>Doubling revenue doesn't necessarily require doubling the number of people who discover your business.</p>
 <p>It could begin with making better use of the opportunities you already have.</p>
+<div class="calculator" role="region" aria-labelledby="calc-heading" hidden>
+<h3 id="calc-heading">What could extra bookings mean for your business?</h3>
+<p>Try your own figures. The calculation uses 48 working weeks a year.</p>
+<div class="entries">
+<label>Current annual business revenue (£)
+<input id="annual" type="number" inputmode="decimal" required min="0.01" max="999999999999" step="0.01" value="60000" aria-describedby="calc-error"></label>
+<label>Average customer spend (£)
+<input id="spend" type="number" inputmode="decimal" required min="0.01" max="9999999" step="0.01" value="150" aria-describedby="calc-error"></label>
+<label>Additional completed bookings per week
+<input id="bookings" type="number" inputmode="numeric" required min="0" max="10000" step="1" value="5" aria-describedby="calc-error"></label>
+</div>
+<p id="calc-error" role="alert"></p>
+<div id="results" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Additional average monthly revenue</dt><dd id="monthly"></dd></div>
+<div><dt>Additional annual revenue</dt><dd id="extra"></dd></div>
+<div><dt>Increase over current revenue</dt><dd id="increase"></dd></div>
+</dl>
+<div class="comparison">Current annual revenue <b id="current"></b></div>
+<meter aria-hidden="true" min="0" max="1" value="0"></meter>
+<div class="comparison">Potential total annual revenue <b id="potential"></b></div>
+<meter aria-hidden="true" min="0" max="1" value="1"></meter>
+</div>
+<p class="fine">Illustrative figures only. Results depend on sufficient capacity and completed bookings. This is neither a forecast nor a guarantee.</p>
+</div>
+
 <div class="action"><a class="btn" href="/growth/apply">See If Your Business Qualifies</a><small>Free to apply. No obligation. Every application personally reviewed.</small></div>
 </section>
 <section class="freedom">
@@ -130,55 +158,55 @@
 <h2>Here's what we'll build together.</h2>
 <p>Every business is different. We'll establish exactly what yours needs during our initial assessment.</p>
 <p>Your partnership can include all of the following, where appropriate to your business and agreed scope.</p>
-<h3><span>01.</span> Your own AI telephone receptionist</h3>
-<p>A professionally configured telephone receptionist that can answer enquiries around the clock, respond to common questions, capture customer details and help people take the next step, even when you're busy or closed.</p>
-<h3><span>02.</span> Social media enquiry automation</h3>
-<p>Systems to help respond to enquiries through Facebook, Instagram and other supported channels, so potential customers aren't left waiting for an answer.</p>
-<h3><span>03.</span> Your central customer management system</h3>
+<div class="component"><h3><span>01.</span> Answer calls even when you’re busy — Your own AI telephone receptionist</h3>
+<p>A professionally configured telephone receptionist that can answer enquiries around the clock, respond to common questions, capture customer details and help people take the next step, even when you're busy or closed.</p></div>
+<div class="component"><h3><span>02.</span> Respond to enquiries sooner — Social media enquiry automation</h3>
+<p>Systems to help respond to enquiries through Facebook, Instagram and other supported channels, so potential customers aren't left waiting for an answer.</p></div>
+<div class="component"><h3><span>03.</span> Keep every customer conversation together — Your central customer management system</h3>
 <p>One organised place to manage customer details, enquiries, follow-ups, appointments and opportunities.</p>
-<p>No more trying to remember who contacted you, what they asked for or whether somebody has replied.</p>
-<h3><span>04.</span> Online booking and appointment automation</h3>
+<p>No more trying to remember who contacted you, what they asked for or whether somebody has replied.</p></div>
+<div class="component"><h3><span>04.</span> Make it easier to book — Online booking and appointment automation</h3>
 <p>Make it easier for customers to book, receive reminders, reschedule appointments and return for future services.</p>
-<p>We'll also look at ways to recover cancellations and reduce the revenue lost through missed appointments.</p>
-<h3><span>05.</span> A professionally built or improved website</h3>
+<p>We'll also look at ways to recover cancellations and reduce the revenue lost through missed appointments.</p></div>
+<div class="component"><h3><span>05.</span> A professionally built or improved website</h3>
 <p>A website designed around generating enquiries, building trust and converting interested visitors into paying customers.</p>
-<p>Where your existing website is suitable, we'll improve it rather than replace it unnecessarily.</p>
-<h3><span>06.</span> Automated email follow-up</h3>
-<p>Professionally written email sequences that help turn enquiries into customers, keep your business front of mind and encourage existing customers to return.</p>
-<h3><span>07.</span> Automated SMS follow-up</h3>
-<p>Timely, relevant text messages for appointment reminders, outstanding enquiries, rebooking opportunities and customer communications.</p>
-<h3><span>08.</span> Customer retention and reactivation campaigns</h3>
+<p>Where your existing website is suitable, we'll improve it rather than replace it unnecessarily.</p></div>
+<div class="component"><h3><span>06.</span> Follow up with interested customers — Automated email follow-up</h3>
+<p>Professionally written email sequences that help turn enquiries into customers, keep your business front of mind and encourage existing customers to return.</p></div>
+<div class="component"><h3><span>07.</span> Remind customers at the right time — Automated SMS follow-up</h3>
+<p>Timely, relevant text messages for appointment reminders, outstanding enquiries, rebooking opportunities and customer communications.</p></div>
+<div class="component"><h3><span>08.</span> Customer retention and reactivation campaigns</h3>
 <p>We'll identify customers who haven't returned, develop compelling reasons for them to come back and build systems to maintain those relationships.</p>
-<p>These could be some of the most valuable opportunities in your entire business.</p>
-<h3><span>09.</span> Lead generation pages and sales funnels</h3>
+<p>These could be some of the most valuable opportunities in your entire business.</p></div>
+<div class="component"><h3><span>09.</span> Lead generation pages and sales funnels</h3>
 <p>Dedicated pages and customer journeys designed to turn interest in your services into measurable business opportunities.</p>
-<p>Whether we're promoting an existing service, launching a new offer or filling quieter periods, we'll have the infrastructure to support it.</p>
-<h3><span>10.</span> Offer development and sales copy</h3>
+<p>Whether we're promoting an existing service, launching a new offer or filling quieter periods, we'll have the infrastructure to support it.</p></div>
+<div class="component"><h3><span>10.</span> Offer development and sales copy</h3>
 <p>We'll review how you present your services, communicate their value and encourage customers to take action.</p>
 <p>Sometimes the opportunity isn't creating a new service.</p>
-<p>It's finding a better way to sell the services you already provide.</p>
-<h3><span>11.</span> Recurring revenue opportunities</h3>
-<p>We'll explore appropriate ways to generate more predictable revenue through repeat appointments, treatment plans, memberships, service packages or other opportunities suited to your business.</p>
-<h3><span>12.</span> Business performance monitoring</h3>
+<p>It's finding a better way to sell the services you already provide.</p></div>
+<div class="component"><h3><span>11.</span> Recurring revenue opportunities</h3>
+<p>We'll explore appropriate ways to generate more predictable revenue through repeat appointments, treatment plans, memberships, service packages or other opportunities suited to your business.</p></div>
+<div class="component"><h3><span>12.</span> Business performance monitoring</h3>
 <p>We'll establish the figures that matter.</p>
 <p>Enquiries. Bookings. Conversion rates. Repeat customers. Revenue.</p>
-<p>Rather than guessing whether something is working, we'll use the available information to make better decisions.</p>
-<h3><span>13.</span> Ongoing technical management and optimisation</h3>
+<p>Rather than guessing whether something is working, we'll use the available information to make better decisions.</p></div>
+<div class="component"><h3><span>13.</span> Ongoing technical management and optimisation</h3>
 <p>I'll manage, maintain and improve the systems we implement throughout our partnership.</p>
-<p>As we learn more about your business and your customers, we'll use that knowledge to make the systems more effective.</p>
-<h3><span>14.</span> Personal access to me for an entire year</h3>
+<p>As we learn more about your business and your customers, we'll use that knowledge to make the systems more effective.</p></div>
+<div class="component"><h3><span>14.</span> Personal access to me for an entire year</h3>
 <p>You'll have direct access to an experienced technology consultant who understands your business, your systems and the objectives we're working towards.</p>
 <p>We'll have a scheduled review every two weeks, with ongoing support through our agreed communication channels.</p>
 <p>No account managers passing messages between departments.</p>
 <p>No being handed over to somebody who doesn't understand your business.</p>
-<p>You'll work directly with me.</p>
+<p>You'll work directly with me.</p></div>
+<div class="recap"><p><strong>Everything built for you. Everything connected. Everything professionally managed.</strong></p><p><strong>One person to contact. One shared objective. An entire year of working together to grow your business.</strong></p></div>
 <div class="action"><a class="btn" href="/growth/apply">See If Your Business Qualifies</a><small>Free to apply. No obligation. Every application personally reviewed.</small></div>
 </section>
 <section class="authority">
 <h2>Big business thinking. Independent business expertise.</h2>
 <p>I've spent more than 25 years working with technology and software.</p>
 <p>During that time, I've gained professional experience involving businesses including:</p>
-<p><strong>Tesco · eBay · House of Fraser · JD Sports · Habitat · Aon</strong></p>
 <ul class="marks" aria-label="Companies I've worked with">
 <li><img src="/assets/local/brands/tesco-d41542ec29.webp" width="648" height="173" loading="lazy" alt="Tesco"></li>
 <li><img src="/assets/local/brands/ebay-f3889dbff4.webp" width="648" height="173" loading="lazy" alt="eBay"></li>
@@ -292,7 +320,7 @@
 <details><summary>What if my application isn't successful?</summary><p>I'll let you know.</p>
 <p>If I believe there are other ways I could help your business, I'll be happy to discuss those with you.</p></details>
 </section>
-<section class="closing">
+<section class="letter-close">
 <h2>Where could your business be this time next year?</h2>
 <p>You could be working through the same problems.</p>
 <p>Answering the same messages.</p>
@@ -307,7 +335,10 @@
 <p>And more time for the things that matter outside of work.</p>
 <p>You've already done the hard work of building your business.</p>
 <p>Let's see how much more we can make of it.</p>
-<p>I look forward to hearing from you.</p>
+<p>I don't know whether your business is right for this partnership yet.</p>
+<p>But I do know that if we never have a conversation, neither of us will find out.</p>
+<p>Take a few minutes to tell me about your business. I'll personally review your application and, if I believe I can help, I'll give you a call.</p>
+<p>I look forward to speaking with you.</p>
 <p><strong>Piers Blinco</strong></p>
 <p>Independent Technology Consultant</p>
 <div class="action"><a class="btn" href="/growth/apply">See If Your Business Qualifies</a><small>Free to apply. No obligation. Every application personally reviewed.</small></div>
